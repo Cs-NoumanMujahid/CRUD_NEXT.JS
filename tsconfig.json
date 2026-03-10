@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "app/api/users/[id]/route.js", "app/api/auth/register/route.js", "app/api/auth/login/route.js", "app/api/users/route.js", "lib/db.js", "middleware/auth.js", "models/User.js"  ],
   "exclude": ["node_modules"]
 }
