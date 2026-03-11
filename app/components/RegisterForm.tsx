@@ -7,6 +7,10 @@ import Avatar from '@mui/material/Avatar';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+function getErrorMessage(err: unknown, fallback = 'An error occurred') {
+    return err instanceof Error ? err.message : fallback;
+}
+
 export default function RegisterForm() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -45,9 +49,9 @@ export default function RegisterForm() {
                 router.push('/login');
             }, 1500);
 
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred');
-            setLoading(false);
+        } catch (err: unknown) {
+            setError(getErrorMessage(err, 'An unexpected error occurred '));
+            setLoading(false)
         }
     };
 

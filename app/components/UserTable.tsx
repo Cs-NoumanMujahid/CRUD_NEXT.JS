@@ -34,6 +34,11 @@ interface User {
     age: number;
 }
 
+// Utility function to safely get error messages
+function getErrorMessage(err: unknown, fallback = 'An error occurred') {
+    return err instanceof Error ? err.message : fallback;
+}
+
 export default function UserTable() {
     const [users, setUsers] = useState<User[]>([]);
     const [loading, setLoading] = useState(true);
@@ -62,9 +67,7 @@ export default function UserTable() {
                 }
 
                 const res = await fetch('/api/users', {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
+                    headers: { 'Authorization': `Bearer ${token}` }
                 });
 
                 const data = await res.json();
@@ -84,8 +87,8 @@ export default function UserTable() {
                 } else {
                     throw new Error('Unexpected response format');
                 }
-            } catch (err: any) {
-                setError(err.message || 'An error occurred fetching users');
+            } catch (err: unknown) {
+                setError(getErrorMessage(err, 'An error occurred fetching users'));
             } finally {
                 setLoading(false);
             }
@@ -109,8 +112,8 @@ export default function UserTable() {
                 const data = await res.json();
                 alert(data.message || 'Failed to delete user');
             }
-        } catch (err) {
-            alert('An error occurred while deleting the user');
+        } catch (err: unknown) {
+            alert(getErrorMessage(err, 'An error occurred while deleting the user'));
         }
     };
 
@@ -151,14 +154,13 @@ export default function UserTable() {
             const data = await res.json();
 
             if (res.ok) {
-                // Update local state
                 setUsers(users.map(u => u._id === editingUser._id ? data.data : u));
                 handleCloseEdit();
             } else {
                 setEditError(data.message || 'Failed to update user');
             }
-        } catch (err: any) {
-            setEditError('An error occurred while updating the user');
+        } catch (err: unknown) {
+            setEditError(getErrorMessage(err, 'An error occurred while updating the user'));
         } finally {
             setEditLoading(false);
         }
@@ -198,14 +200,12 @@ export default function UserTable() {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {users.map((user) => (
+                        {users.map(user => (
                             <TableRow
                                 key={user._id}
                                 sx={{ '&:last-child td, &:last-child th': { border: 0 }, '&:hover': { backgroundColor: 'action.hover' } }}
                             >
-                                <TableCell component="th" scope="row">
-                                    {user.name}
-                                </TableCell>
+                                <TableCell component="th" scope="row">{user.name}</TableCell>
                                 <TableCell>{user.email}</TableCell>
                                 <TableCell>{user.age}</TableCell>
                                 <TableCell align="right">
@@ -242,7 +242,7 @@ export default function UserTable() {
                             fullWidth
                             variant="outlined"
                             value={editingUser?.name || ''}
-                            onChange={(e) => setEditingUser(prev => prev ? { ...prev, name: e.target.value } : null)}
+                            onChange={e => setEditingUser(prev => prev ? { ...prev, name: e.target.value } : null)}
                             required
                         />
                         <TextField
@@ -252,7 +252,7 @@ export default function UserTable() {
                             fullWidth
                             variant="outlined"
                             value={editingUser?.email || ''}
-                            onChange={(e) => setEditingUser(prev => prev ? { ...prev, email: e.target.value } : null)}
+                            onChange={e => setEditingUser(prev => prev ? { ...prev, email: e.target.value } : null)}
                             required
                             sx={{ mt: 2 }}
                         />
@@ -263,7 +263,7 @@ export default function UserTable() {
                             fullWidth
                             variant="outlined"
                             value={editingUser?.age || ''}
-                            onChange={(e) => setEditingUser(prev => prev ? { ...prev, age: parseInt(e.target.value, 10) || 0 } : null)}
+                            onChange={e => setEditingUser(prev => prev ? { ...prev, age: parseInt(e.target.value, 10) || 0 } : null)}
                             required
                             sx={{ mt: 2 }}
                         />

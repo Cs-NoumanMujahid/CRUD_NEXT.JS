@@ -9,9 +9,9 @@ export default function Navbar() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     useEffect(() => {
-        // Check auth status on mount and when token changes
+    
         const token = localStorage.getItem('token');
-        setIsAuthenticated(!!token);
+        setTimeout(() => setIsAuthenticated(!!token), 0);
     }, []);
 
     const handleLogout = () => {
