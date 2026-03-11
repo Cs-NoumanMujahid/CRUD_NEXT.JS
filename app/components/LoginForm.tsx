@@ -15,6 +15,7 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Avatar from "@mui/material/Avatar";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "../context/AuthContext";
 function getErrorMessage(err: unknown, fallback = "An error occurred") {
   return err instanceof Error ? err.message : fallback;
 }
@@ -25,6 +26,7 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +50,8 @@ export default function LoginForm() {
         throw new Error(data.message || "Login failed");
       }
 
-      // Store the token and redirect
-      localStorage.setItem("token", data.token);
+      // Update auth context state and store token
+      login(data.token);
 
       setLoading(false);
       router.push("/");

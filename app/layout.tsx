@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: "A simple user management application",
 };
 
+import { AuthProvider } from "./context/AuthContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,10 +30,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
-        <Navbar />
-        <main className="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
+        <AuthProvider>
+          <Navbar />
+          <main className="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+            {children}
+          </main>
+        </AuthProvider>
       </body>
     </html>
   );

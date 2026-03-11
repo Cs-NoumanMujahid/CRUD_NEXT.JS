@@ -2,21 +2,14 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
     const router = useRouter();
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-    useEffect(() => {
-    
-        const token = localStorage.getItem('token');
-        setTimeout(() => setIsAuthenticated(!!token), 0);
-    }, []);
+    const { isAuthenticated, logout } = useAuth();
 
     const handleLogout = () => {
-        localStorage.removeItem('token');
-        setIsAuthenticated(false);
+        logout();
         router.push('/login');
     };
 
